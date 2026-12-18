@@ -375,3 +375,108 @@ html, body {
   text-transform: uppercase; color: #fff; cursor: pointer; display: none;
 }
 .click-lock-banner.show { display: block; }
+
+/* ===== DESKTOP POINTER LOCK HINT ===== */
+#lock-hint {
+  position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+  z-index: 18; background: rgba(7, 16, 28, 0.82); border: 1px solid rgba(75, 227, 255, 0.5);
+  color: #dff6ff; font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;
+  padding: 6px 14px; border-radius: 20px; pointer-events: none; display: none;
+  white-space: nowrap;
+}
+#lock-hint.show { display: block; }
+
+/* Mobile Pause Button in HUD */
+#btn-hud-pause {
+  pointer-events: auto; background: rgba(9, 18, 30, 0.8); color: #d8f2ff;
+  border: 1px solid var(--border-panel); border-radius: 4px; padding: 5px 10px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; cursor: pointer;
+}
+
+/* ===== ON-SCREEN TOUCH CONTROLS (MOBILE / TABLET) ===== */
+#touch-controls {
+  position: fixed; inset: 0; z-index: 22; pointer-events: none; display: none;
+  touch-action: none;
+}
+#touch-controls.active { display: block; }
+
+#touch-look-zone {
+  position: absolute; top: 70px; right: 0; width: 55%; bottom: 0;
+  pointer-events: auto; touch-action: none;
+}
+
+#touch-joy-zone {
+  position: absolute; bottom: 26px; left: 22px; width: 132px; height: 132px;
+  border-radius: 50%; background: rgba(12, 26, 42, 0.45);
+  border: 2px solid rgba(75, 227, 255, 0.42);
+  pointer-events: auto; touch-action: none;
+  display: flex; align-items: center; justify-content: center;
+}
+#touch-joy-knob {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(75, 227, 255, 0.85), rgba(30, 140, 190, 0.65));
+  border: 2px solid #fff; pointer-events: none;
+  transform: translate(0px, 0px);
+}
+
+.touch-btn-cluster {
+  position: absolute; bottom: 24px; right: 18px;
+  display: grid; grid-template-columns: repeat(3, 56px); gap: 10px;
+  pointer-events: none;
+}
+.tbtn {
+  pointer-events: auto; touch-action: none;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(10, 22, 38, 0.68); color: #e8f8ff;
+  border: 1.5px solid rgba(75, 227, 255, 0.55);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  text-transform: uppercase; backdrop-filter: blur(4px);
+}
+.tbtn:active, .tbtn.pressed { background: rgba(75, 227, 255, 0.45); transform: scale(0.94); }
+.tbtn-fire {
+  grid-column: 3; grid-row: 1 / span 2; width: 68px; height: 68px;
+  align-self: center; justify-self: center;
+  background: rgba(215, 42, 60, 0.72); border-color: #ff808e;
+  font-size: 13px; box-shadow: 0 0 16px rgba(255, 59, 78, 0.45);
+}
+
+/* ===== RESPONSIVE MOBILE / IPHONE LAYOUT ===== */
+@media (max-width: 900px) {
+  #menu-overlay {
+    padding: 12px 14px; overflow-y: auto; pointer-events: auto;
+    justify-content: flex-start; gap: 12px;
+    background: rgba(5, 10, 18, 0.78);
+  }
+  .menu-header { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 8px; }
+  .menu-title h1 { font-size: 18px; letter-spacing: 2px; }
+  .menu-title .subtitle { font-size: 10px; letter-spacing: 1px; }
+  .menu-badge { font-size: 10px; padding: 4px 8px; }
+  .menu-body {
+    flex-direction: column; align-items: stretch; gap: 12px; margin: 0; flex: 0 0 auto;
+  }
+  .panel { width: 100%; max-height: none; overflow: visible; padding: 12px 14px; }
+  .spartan-preview-hint { display: none; }
+  .menu-footer {
+    position: sticky; bottom: 0; z-index: 10;
+    background: rgba(7, 14, 24, 0.96); padding: 10px 12px; margin: 0 -14px -12px -14px;
+    flex-direction: column; gap: 8px; border-top: 1px solid var(--cyan);
+  }
+  .controls-mini { display: none; }
+  .btn-primary { width: 100%; padding: 13px 18px; font-size: 15px; }
+
+  /* Compact HUD on narrow screens */
+  .hud-top-center { width: 190px; top: 10px; }
+  .hud-top-left { top: 10px; left: 8px; min-width: 115px; padding: 6px 8px; }
+  .wave-title { font-size: 11px; letter-spacing: 1px; }
+  .wave-sub { font-size: 10px; }
+  .perf-stats { display: none; }
+  .hud-top-right { top: 10px; right: 8px; }
+  #radar-canvas { width: 82px; height: 82px; }
+  .hud-bottom-right { bottom: 162px; right: 10px; min-width: 145px; padding: 7px 10px; }
+  .weapon-name { font-size: 11px; }
+  .ammo-mag { font-size: 22px; }
+  .ammo-res { font-size: 12px; }
+  .hud-bottom-left { bottom: 168px; left: 10px; }
+  #lock-hint { display: none !important; }
+}

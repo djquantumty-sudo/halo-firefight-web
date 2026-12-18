@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>HALO FIREFIGHT — Alien Canyon 3D FPS (WebGL / Three.js)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1624'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%234be3ff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffb84d'/%3E%3C/svg%3E" />
   <style>
 /* Halo Firefight WebGL - Sci-Fi UNSC HUD & Menu Styles */
 :root {
@@ -383,9 +384,114 @@ html, body {
 }
 .click-lock-banner.show { display: block; }
 
+/* ===== DESKTOP POINTER LOCK HINT ===== */
+#lock-hint {
+  position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+  z-index: 18; background: rgba(7, 16, 28, 0.82); border: 1px solid rgba(75, 227, 255, 0.5);
+  color: #dff6ff; font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;
+  padding: 6px 14px; border-radius: 20px; pointer-events: none; display: none;
+  white-space: nowrap;
+}
+#lock-hint.show { display: block; }
+
+/* Mobile Pause Button in HUD */
+#btn-hud-pause {
+  pointer-events: auto; background: rgba(9, 18, 30, 0.8); color: #d8f2ff;
+  border: 1px solid var(--border-panel); border-radius: 4px; padding: 5px 10px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; cursor: pointer;
+}
+
+/* ===== ON-SCREEN TOUCH CONTROLS (MOBILE / TABLET) ===== */
+#touch-controls {
+  position: fixed; inset: 0; z-index: 22; pointer-events: none; display: none;
+  touch-action: none;
+}
+#touch-controls.active { display: block; }
+
+#touch-look-zone {
+  position: absolute; top: 70px; right: 0; width: 55%; bottom: 0;
+  pointer-events: auto; touch-action: none;
+}
+
+#touch-joy-zone {
+  position: absolute; bottom: 26px; left: 22px; width: 132px; height: 132px;
+  border-radius: 50%; background: rgba(12, 26, 42, 0.45);
+  border: 2px solid rgba(75, 227, 255, 0.42);
+  pointer-events: auto; touch-action: none;
+  display: flex; align-items: center; justify-content: center;
+}
+#touch-joy-knob {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(75, 227, 255, 0.85), rgba(30, 140, 190, 0.65));
+  border: 2px solid #fff; pointer-events: none;
+  transform: translate(0px, 0px);
+}
+
+.touch-btn-cluster {
+  position: absolute; bottom: 24px; right: 18px;
+  display: grid; grid-template-columns: repeat(3, 56px); gap: 10px;
+  pointer-events: none;
+}
+.tbtn {
+  pointer-events: auto; touch-action: none;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(10, 22, 38, 0.68); color: #e8f8ff;
+  border: 1.5px solid rgba(75, 227, 255, 0.55);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  text-transform: uppercase; backdrop-filter: blur(4px);
+}
+.tbtn:active, .tbtn.pressed { background: rgba(75, 227, 255, 0.45); transform: scale(0.94); }
+.tbtn-fire {
+  grid-column: 3; grid-row: 1 / span 2; width: 68px; height: 68px;
+  align-self: center; justify-self: center;
+  background: rgba(215, 42, 60, 0.72); border-color: #ff808e;
+  font-size: 13px; box-shadow: 0 0 16px rgba(255, 59, 78, 0.45);
+}
+
+/* ===== RESPONSIVE MOBILE / IPHONE LAYOUT ===== */
+@media (max-width: 900px) {
+  #menu-overlay {
+    padding: 12px 14px; overflow-y: auto; pointer-events: auto;
+    justify-content: flex-start; gap: 12px;
+    background: rgba(5, 10, 18, 0.78);
+  }
+  .menu-header { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 8px; }
+  .menu-title h1 { font-size: 18px; letter-spacing: 2px; }
+  .menu-title .subtitle { font-size: 10px; letter-spacing: 1px; }
+  .menu-badge { font-size: 10px; padding: 4px 8px; }
+  .menu-body {
+    flex-direction: column; align-items: stretch; gap: 12px; margin: 0; flex: 0 0 auto;
+  }
+  .panel { width: 100%; max-height: none; overflow: visible; padding: 12px 14px; }
+  .spartan-preview-hint { display: none; }
+  .menu-footer {
+    position: sticky; bottom: 0; z-index: 10;
+    background: rgba(7, 14, 24, 0.96); padding: 10px 12px; margin: 0 -14px -12px -14px;
+    flex-direction: column; gap: 8px; border-top: 1px solid var(--cyan);
+  }
+  .controls-mini { display: none; }
+  .btn-primary { width: 100%; padding: 13px 18px; font-size: 15px; }
+
+  /* Compact HUD on narrow screens */
+  .hud-top-center { width: 190px; top: 10px; }
+  .hud-top-left { top: 10px; left: 8px; min-width: 115px; padding: 6px 8px; }
+  .wave-title { font-size: 11px; letter-spacing: 1px; }
+  .wave-sub { font-size: 10px; }
+  .perf-stats { display: none; }
+  .hud-top-right { top: 10px; right: 8px; }
+  #radar-canvas { width: 82px; height: 82px; }
+  .hud-bottom-right { bottom: 162px; right: 10px; min-width: 145px; padding: 7px 10px; }
+  .weapon-name { font-size: 11px; }
+  .ammo-mag { font-size: 22px; }
+  .ammo-res { font-size: 12px; }
+  .hud-bottom-left { bottom: 168px; left: 10px; }
+  #lock-hint { display: none !important; }
+}
+
   </style>
 </head>
-<body>
+<body data-build="v2.0-playable">
   <canvas id="game-canvas"></canvas>
 
   <!-- MAIN MENU: MATCH SETUP & LIVE 3D SPARTAN ARMOR CUSTOMIZER -->
@@ -393,13 +499,12 @@ html, body {
     <div class="menu-header">
       <div class="menu-title">
         <h1>HALO FIREFIGHT // BLOOD GULCH</h1>
-        <div class="subtitle">Sci-Fi PvE Wave Survival • WebGL / Three.js • 1080p 120Hz Ready</div>
+        <div class="subtitle">Sci-Fi PvE Wave Survival • WebGL / Three.js • Desktop &amp; Mobile Ready</div>
       </div>
       <div class="menu-badge">SPARTAN: 100 HP + 100 SHIELD</div>
     </div>
 
     <div class="menu-body">
-      <!-- Left Panel: Match Setup -->
       <div class="panel">
         <h2>Match Setup</h2>
         <div class="form-group">
@@ -424,7 +529,7 @@ html, body {
           <label>Friendly AI Spartans <span class="val" id="val-ai">2 AI</span></label>
           <input type="range" id="cfg-ai" min="0" max="4" value="2" />
         </div>
-        <div class="form-group" style="margin-top:14px; font-size:11px; color:#9ec5dc; line-height:1.45;">
+        <div class="form-group" style="margin-top:12px; font-size:11px; color:#9ec5dc; line-height:1.45;">
           <b style="color:#4be3ff;">ARSENAL:</b><br/>
           • <b>SMG:</b> 900 RPM • 4 DMG • 60 Mag • Vertical Foregrip<br/>
           • <b>Assault Rifle:</b> 450 RPM • 10 DMG • 36 Mag<br/>
@@ -435,7 +540,6 @@ html, body {
 
       <div class="spartan-preview-hint">LIVE 3D SPARTAN ARMOR PREVIEW • BLOOD GULCH CANYON</div>
 
-      <!-- Right Panel: Spartan Armor & Color Customizer -->
       <div class="panel">
         <h2>Spartan Customization</h2>
         <div class="form-group">
@@ -505,7 +609,7 @@ html, body {
         <b>WASD</b> Move • <b>Mouse</b> Aim • <b>LMB</b> Fire • <b>RMB</b> Zoom/Scope • <b>Space</b> Jump • <b>Shift</b> Sprint • <b>Ctrl</b> Crouch<br/>
         <b>R</b> Reload • <b>Q / Scroll</b> Switch Weapon • <b>E</b> Pickup/Swap • <b>F</b> Melee • <b>Tab</b> Scoreboard • <b>M</b> Mute • <b>Esc</b> Menu
       </div>
-      <button id="btn-launch" class="btn-primary">DEPLOY TO CANYON</button>
+      <button id="btn-launch" class="btn-primary">START FIREFIGHT</button>
     </div>
   </div>
 
@@ -528,6 +632,7 @@ html, body {
 
     <div class="hud-top-right">
       <canvas id="radar-canvas" width="144" height="144"></canvas>
+      <button id="btn-hud-pause">MENU / PAUSE</button>
     </div>
 
     <div id="alert-banner">⚠ DRONE ALERT — REINFORCEMENTS CONVERGING!</div>
@@ -543,6 +648,8 @@ html, body {
     </div>
     <div id="hitmarker"></div>
 
+    <div id="lock-hint">Click game screen to lock mouse • WASD Move • Left Click Shoot • Right Click Scope</div>
+
     <div class="hud-bottom-left">
       <div id="pickup-prompt">[E] Swap Weapon</div>
       <div id="feed-log"></div>
@@ -557,6 +664,20 @@ html, body {
       </div>
       <div class="weapon-sub" id="weapon-sub">[Q] SMG (60/180)</div>
       <div class="reload-bar-wrap" id="reload-bar-wrap"><div class="reload-bar-fill" id="reload-bar-fill"></div></div>
+    </div>
+
+    <!-- ON-SCREEN TOUCH CONTROLS (MOBILE / TABLET) -->
+    <div id="touch-controls">
+      <div id="touch-look-zone"></div>
+      <div id="touch-joy-zone"><div id="touch-joy-knob"></div></div>
+      <div class="touch-btn-cluster">
+        <button class="tbtn" id="tbtn-scope">SCOPE</button>
+        <button class="tbtn" id="tbtn-reload">RLD</button>
+        <button class="tbtn tbtn-fire" id="tbtn-fire">FIRE</button>
+        <button class="tbtn" id="tbtn-swap">SWAP</button>
+        <button class="tbtn" id="tbtn-jump">JUMP</button>
+        <button class="tbtn" id="tbtn-pickup">PICK</button>
+      </div>
     </div>
   </div>
 
@@ -613,7 +734,7 @@ html, body {
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"><\/script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script>
 // ===== audio.js =====
 /* Procedural Web Audio API SFX Engine for Halo Firefight WebGL */
@@ -2167,6 +2288,13 @@ html, body {
       mouseDown: false,
       triggerReleased: true, // Enforces semi-auto click-to-fire for Sniper Rifle
       pointerLocked: false,
+      wasEverLocked: false,
+      dragLook: false,
+      lastMouseX: 0,
+      lastMouseY: 0,
+      joyX: 0,
+      joyY: 0,
+      isTouchDevice: ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 900),
     },
     wave: 1,
     waveIntermission: 0,
@@ -2430,12 +2558,32 @@ html, body {
     elHud.classList.remove('hidden');
 
     spawnWave(1);
-    requestPointerLock();
+    const elTouch = document.getElementById('touch-controls');
+    const elLockHint = document.getElementById('lock-hint');
+    if (game.input.isTouchDevice) {
+      if (elTouch) elTouch.classList.add('active');
+      if (elLockHint) elLockHint.classList.remove('show');
+    } else {
+      if (elTouch) elTouch.classList.remove('active');
+      if (elLockHint) elLockHint.classList.add('show');
+      requestPointerLock();
+    }
   }
 
+  window.HALO_FIREFIGHT_VERSION = '2.0';
+  window.__HALO_GAME__ = game;
+
   function requestPointerLock() {
-    if (canvas.requestPointerLock) {
-      canvas.requestPointerLock();
+    if (game.input.isTouchDevice) return;
+    try {
+      if (canvas.requestPointerLock) {
+        const res = canvas.requestPointerLock();
+        if (res && typeof res.catch === 'function') {
+          res.catch(() => {});
+        }
+      }
+    } catch (_err) {
+      // Pointer lock unavailable (e.g. mobile/iframe/webview); game still plays via drag-look
     }
   }
 
@@ -2792,31 +2940,46 @@ html, body {
   });
 
   document.addEventListener('pointerlockchange', () => {
-    game.input.pointerLocked = (document.pointerLockElement === canvas);
-    if (game.state === 'playing') {
-      if (!game.input.pointerLocked) {
-        game.state = 'paused';
-        elPause.classList.add('show');
-        elClickLock.classList.remove('show');
-      } else {
-        elClickLock.classList.remove('show');
-      }
+    const locked = (document.pointerLockElement === canvas);
+    const wasLocked = game.input.pointerLocked;
+    game.input.pointerLocked = locked;
+    const elLockHint = document.getElementById('lock-hint');
+    if (locked) {
+      game.input.wasEverLocked = true;
+      if (elLockHint) elLockHint.classList.remove('show');
+      elClickLock.classList.remove('show');
+    } else if (game.state === 'playing' && wasLocked) {
+      // Only auto-pause when user explicitly exited an active pointer lock with Esc
+      game.state = 'paused';
+      elPause.classList.add('show');
     }
   });
 
   document.addEventListener('mousemove', (e) => {
-    if (game.state !== 'playing' || !game.input.pointerLocked) return;
+    if (game.state !== 'playing') return;
     const sens = game.config.sensitivity * (game.player.zoomed ? 0.35 : 1.0);
-    game.player.yaw -= e.movementX * sens;
     const ySign = game.config.invertY ? 1 : -1;
-    game.player.pitch = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, game.player.pitch + e.movementY * sens * ySign));
+    if (game.input.pointerLocked) {
+      game.player.yaw -= e.movementX * sens;
+      game.player.pitch = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, game.player.pitch + e.movementY * sens * ySign));
+    } else if (game.input.dragLook) {
+      const dx = e.clientX - game.input.lastMouseX;
+      const dy = e.clientY - game.input.lastMouseY;
+      game.input.lastMouseX = e.clientX;
+      game.input.lastMouseY = e.clientY;
+      game.player.yaw -= dx * sens * 1.4;
+      game.player.pitch = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, game.player.pitch + dy * sens * 1.4 * ySign));
+    }
   });
 
   window.addEventListener('mousedown', (e) => {
     if (game.state !== 'playing') return;
-    if (!game.input.pointerLocked) {
+    if (e.target && e.target.closest && (e.target.closest('button') || e.target.closest('#touch-controls'))) return;
+    if (!game.input.pointerLocked && !game.input.isTouchDevice) {
       requestPointerLock();
-      return;
+      game.input.dragLook = true;
+      game.input.lastMouseX = e.clientX;
+      game.input.lastMouseY = e.clientY;
     }
     if (e.button === 0) {
       game.input.mouseDown = true;
@@ -2827,6 +2990,7 @@ html, body {
   });
 
   window.addEventListener('mouseup', (e) => {
+    game.input.dragLook = false;
     if (e.button === 0) {
       game.input.mouseDown = false;
       game.input.triggerReleased = true;
@@ -2846,6 +3010,17 @@ html, body {
       e.preventDefault();
       updateScoreboard();
       elScoreboard.classList.add('show');
+    }
+    if (e.code === 'Escape') {
+      if (game.state === 'playing') {
+        game.state = 'paused';
+        elPause.classList.add('show');
+      } else if (game.state === 'paused') {
+        game.state = 'playing';
+        elPause.classList.remove('show');
+        requestPointerLock();
+      }
+      return;
     }
     if (game.state !== 'playing') return;
     if (e.code === 'KeyR') startReload();
@@ -2961,6 +3136,122 @@ html, body {
   }
   bindMenuControls();
 
+  // HUD Pause Button & On-Screen Touch Controls (iPhone / Android / Tablet)
+  (function bindTouchAndHudControls() {
+    const btnHudPause = document.getElementById('btn-hud-pause');
+    if (btnHudPause) {
+      btnHudPause.addEventListener('click', () => {
+        if (game.state === 'playing') {
+          game.state = 'paused';
+          elPause.classList.add('show');
+        }
+      });
+    }
+
+    const joyZone = document.getElementById('touch-joy-zone');
+    const joyKnob = document.getElementById('touch-joy-knob');
+    let joyTouchId = null;
+    if (joyZone && joyKnob) {
+      const updateJoy = (touch) => {
+        const rect = joyZone.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const maxR = rect.width * 0.38;
+        let dx = touch.clientX - cx;
+        let dy = touch.clientY - cy;
+        const d = Math.hypot(dx, dy);
+        if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+        joyKnob.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+        game.input.joyX = dx / maxR;
+        game.input.joyY = dy / maxR;
+      };
+      joyZone.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        if (joyTouchId === null && e.changedTouches.length > 0) {
+          joyTouchId = e.changedTouches[0].identifier;
+          updateJoy(e.changedTouches[0]);
+        }
+      }, { passive: false });
+      joyZone.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        for (const t of e.changedTouches) {
+          if (t.identifier === joyTouchId) updateJoy(t);
+        }
+      }, { passive: false });
+      const endJoy = (e) => {
+        for (const t of e.changedTouches) {
+          if (t.identifier === joyTouchId) {
+            joyTouchId = null;
+            game.input.joyX = 0;
+            game.input.joyY = 0;
+            joyKnob.style.transform = 'translate(0px, 0px)';
+          }
+        }
+      };
+      joyZone.addEventListener('touchend', endJoy);
+      joyZone.addEventListener('touchcancel', endJoy);
+    }
+
+    const lookZone = document.getElementById('touch-look-zone');
+    let lookTouchId = null, lastLX = 0, lastLY = 0;
+    if (lookZone) {
+      lookZone.addEventListener('touchstart', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.tbtn')) return;
+        e.preventDefault();
+        if (lookTouchId === null && e.changedTouches.length > 0) {
+          const t = e.changedTouches[0];
+          lookTouchId = t.identifier;
+          lastLX = t.clientX;
+          lastLY = t.clientY;
+        }
+      }, { passive: false });
+      lookZone.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        for (const t of e.changedTouches) {
+          if (t.identifier === lookTouchId && game.state === 'playing') {
+            const dx = t.clientX - lastLX;
+            const dy = t.clientY - lastLY;
+            lastLX = t.clientX;
+            lastLY = t.clientY;
+            const sens = 0.0055 * (game.player.zoomed ? 0.35 : 1.0);
+            game.player.yaw -= dx * sens;
+            game.player.pitch = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, game.player.pitch - dy * sens));
+          }
+        }
+      }, { passive: false });
+      const endLook = (e) => {
+        for (const t of e.changedTouches) {
+          if (t.identifier === lookTouchId) lookTouchId = null;
+        }
+      };
+      lookZone.addEventListener('touchend', endLook);
+      lookZone.addEventListener('touchcancel', endLook);
+    }
+
+    const bindTouchBtn = (id, onDown, onUp) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('touchstart', (e) => { e.preventDefault(); el.classList.add('pressed'); onDown(); }, { passive: false });
+      el.addEventListener('touchend', (e) => { e.preventDefault(); el.classList.remove('pressed'); if (onUp) onUp(); }, { passive: false });
+      el.addEventListener('touchcancel', () => { el.classList.remove('pressed'); if (onUp) onUp(); });
+    };
+
+    bindTouchBtn('tbtn-fire', () => {
+      game.input.mouseDown = true;
+      firePlayerWeapon();
+    }, () => {
+      game.input.mouseDown = false;
+      game.input.triggerReleased = true;
+    });
+    bindTouchBtn('tbtn-scope', () => setZoom(!game.player.zoomed));
+    bindTouchBtn('tbtn-jump', () => {
+      if (game.player.onGround) { game.player.vel.y = 8.9; game.player.onGround = false; }
+    });
+    bindTouchBtn('tbtn-reload', () => startReload());
+    bindTouchBtn('tbtn-swap', () => switchWeapon());
+    bindTouchBtn('tbtn-pickup', () => swapPickup());
+  })();
+
   // ===== MAIN 120HZ-READY ANIMATION LOOP =====
   let lastTime = performance.now();
 
@@ -3013,6 +3304,8 @@ html, body {
     if (keys['KeyS']) wish.sub(forward);
     if (keys['KeyD']) wish.add(right);
     if (keys['KeyA']) wish.sub(right);
+    if (Math.abs(game.input.joyY) > 0.08) wish.addScaledVector(forward, -game.input.joyY);
+    if (Math.abs(game.input.joyX) > 0.08) wish.addScaledVector(right, game.input.joyX);
 
     const sprinting = !!(keys['ShiftLeft'] || keys['ShiftRight']) && !p.crouching && !p.zoomed && keys['KeyW'];
     const moveSpeed = p.crouching ? 4.4 : sprinting ? 10.6 : 7.6;
@@ -3213,6 +3506,6 @@ html, body {
   requestAnimationFrame(tick);
 })();
 
-  <\/script>
+  </script>
 </body>
 </html>
